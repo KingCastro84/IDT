@@ -21,6 +21,7 @@ return new class extends Migration
                 'approved',
                 'rejected',
                 'processing',
+                'ready',
                 'collected'
             ])->default('pending');
             $table->string('collection_location')->nullable();

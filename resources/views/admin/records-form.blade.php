@@ -38,6 +38,7 @@
                     <label class="form-label">Status <span class="text-danger">*</span></label>
                     <select name="status" class="form-select @error('status') is-invalid @enderror">
                         <option value="pending" {{ old('status', $applicant->status ?? '') == 'pending' ? 'selected' : '' }}>Pending</option>
+                        <option value="approved" {{ old('status', $applicant->status ?? '') == 'approved' ? 'selected' : '' }}>Approved</option>
                         <option value="processing" {{ old('status', $applicant->status ?? '') == 'processing' ? 'selected' : '' }}>Processing</option>
                         <option value="ready" {{ old('status', $applicant->status ?? '') == 'ready' ? 'selected' : '' }}>Ready</option>
                         <option value="collected" {{ old('status', $applicant->status ?? '') == 'collected' ? 'selected' : '' }}>Collected</option>

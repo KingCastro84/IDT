@@ -29,6 +29,7 @@ class StatusController extends Controller
         RateLimit::create([
             'ip_address' => $ip,
             'endpoint' => $endpoint,
+            'request_at' => now(),
         ]);
 
         $request->validate([
@@ -36,9 +37,13 @@ class StatusController extends Controller
         ]);
 
         $nationalId = strtoupper(trim($request->national_id));
-        $normalized = preg_replace('/[^A-Z0-9]/', '', $nationalId);
 
-        $record = Applicant::where('national_id_number', $normalized)->first();
+        $record = Applicant::whereIn('national_id_number', array_unique([
+            $nationalId,
+            preg_replace('/[^A-Z0-9-]/', '', $nationalId),
+        ]))
+        ->orWhereRaw('REPLACE(national_id_number, \'-\', \'\') = ?', [preg_replace('/[^A-Z0-9]/', '', $nationalId)])
+        ->first();
 
         if (!$record) {
             return response()->json([
@@ -52,6 +57,7 @@ class StatusController extends Controller
 
         $statusLabels = [
             'pending' => 'Your application is pending review.',
+            'approved' => 'Your application has been approved and is being processed.',
             'processing' => 'Your ID is currently being processed.',
             'ready' => 'Your National ID is ready for collection!',
             'collected' => 'This ID has already been collected.',

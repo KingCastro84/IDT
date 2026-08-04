@@ -20,6 +20,18 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified'])->group(
     Route::get('/records/{applicant}/edit', [App\Http\Controllers\Admin\RecordController::class, 'edit'])->name('records.edit');
     Route::put('/records/{applicant}', [App\Http\Controllers\Admin\RecordController::class, 'update'])->name('records.update');
     Route::delete('/records/{applicant}', [App\Http\Controllers\Admin\RecordController::class, 'destroy'])->name('records.destroy');
+
+    Route::middleware('admin')->group(function () {
+        Route::get('/seed', [App\Http\Controllers\Admin\SeederController::class, 'index'])->name('seed');
+        Route::post('/seed/user', [App\Http\Controllers\Admin\SeederController::class, 'storeUser'])->name('seed.user');
+        Route::post('/seed/applicants', [App\Http\Controllers\Admin\SeederController::class, 'storeApplicants'])->name('seed.applicants');
+    });
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [App\Http\Controllers\ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
 require __DIR__.'/auth.php';

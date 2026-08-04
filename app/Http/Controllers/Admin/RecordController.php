@@ -44,7 +44,7 @@ class RecordController extends Controller
             'phone_number' => 'nullable|string|max:15',
             'registration_center' => 'required|string|max:255',
             'application_date' => 'required|date',
-            'status' => 'required|in:pending,processing,ready,collected,rejected',
+            'status' => 'required|in:pending,approved,processing,ready,collected,rejected',
             'collection_location' => 'nullable|string|max:255',
             'notes' => 'nullable|string',
         ]);
@@ -78,7 +78,7 @@ class RecordController extends Controller
             'phone_number' => 'nullable|string|max:15',
             'registration_center' => 'required|string|max:255',
             'application_date' => 'required|date',
-            'status' => 'required|in:pending,processing,ready,collected,rejected',
+            'status' => 'required|in:pending,approved,processing,ready,collected,rejected',
             'collection_location' => 'nullable|string|max:255',
             'notes' => 'nullable|string',
         ]);

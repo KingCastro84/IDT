@@ -20,6 +20,7 @@
                 <select name="status" class="form-select">
                     <option value="">All Status</option>
                     <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Pending</option>
+                    <option value="approved" {{ request('status') == 'approved' ? 'selected' : '' }}>Approved</option>
                     <option value="processing" {{ request('status') == 'processing' ? 'selected' : '' }}>Processing</option>
                     <option value="ready" {{ request('status') == 'ready' ? 'selected' : '' }}>Ready</option>
                     <option value="collected" {{ request('status') == 'collected' ? 'selected' : '' }}>Collected</option>

@@ -29,6 +29,8 @@ class StatsController extends Controller
             'success' => true,
             'data' => [
                 'records' => $records,
+                'total_records' => $records['total'],
+                'ready_for_collection' => $records['ready'],
                 'today_new' => $todayCount,
                 'today_actions' => $recentActions,
                 'updated_at' => now()->toIso8601String(),

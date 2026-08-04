@@ -64,6 +64,11 @@
                             <i class="bi bi-plus-circle me-2"></i>New Record
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('admin.seed*') ? 'active' : '' }}" href="{{ route('admin.seed') }}">
+                            <i class="bi bi-database-add me-2"></i>Data Seeder
+                        </a>
+                    </li>
                     <li class="nav-item mt-4">
                         <a class="nav-link" href="{{ route('home') }}" target="_blank">
                             <i class="bi bi-box-arrow-up-right me-2"></i>View Site

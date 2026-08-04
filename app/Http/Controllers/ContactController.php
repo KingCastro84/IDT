@@ -28,6 +28,7 @@ class ContactController extends Controller
         RateLimit::create([
             'ip_address' => $ip,
             'endpoint' => 'contact',
+            'request_at' => now(),
         ]);
 
         $validated = $request->validate([
