@@ -1,81 +1,11 @@
 @extends('admin.layouts.admin')
 @section('title', 'Profile - IDReady Admin')
 
-@section('styles')
-<style>
-    .profile-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1.5rem;
-        align-items: start;
-    }
-    .profile-module {
-        background: rgba(5, 20, 36, 0.6);
-        backdrop-filter: blur(12px) saturate(1.2);
-        border: 1px solid var(--glass-border);
-        border-radius: var(--radius);
-        overflow: hidden;
-    }
-    .profile-module-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0.9rem 1.25rem;
-        border-bottom: 1px solid var(--navy-stroke);
-        background: rgba(1, 15, 31, 0.4);
-    }
-    .profile-module-header h5 {
-        margin: 0;
-        font-weight: 700;
-        font-size: 0.85rem;
-        color: var(--text-primary);
-        letter-spacing: 0.3px;
-    }
-    .profile-module-header .profile-id {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.55rem;
-        color: var(--teal);
-        opacity: 0.5;
-        letter-spacing: 0.5px;
-    }
-    .profile-module-body { padding: 1.25rem; }
-    .profile-meta {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-        margin-bottom: 1.25rem;
-    }
-    .profile-meta-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0.6rem 0.75rem;
-        border: 1px solid var(--navy-border);
-        border-radius: var(--radius-sm);
-        font-size: 0.78rem;
-    }
-    .profile-meta-row .k { color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.62rem; font-weight: 600; }
-    .profile-meta-row .v { color: var(--text-primary); font-weight: 600; }
-    .profile-danger {
-        border-color: rgba(244, 63, 94, 0.3);
-        background: rgba(244, 63, 94, 0.04);
-    }
-    .profile-danger .profile-module-header {
-        border-bottom-color: rgba(244, 63, 94, 0.2);
-        background: rgba(244, 63, 94, 0.05);
-    }
-    .profile-danger .profile-module-header h5 { color: var(--rose); }
-    @media (max-width: 991.98px) {
-        .profile-grid { grid-template-columns: 1fr; }
-    }
-</style>
-@endsection
-
 @section('content')
 <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
-    <div>
+    <div class="admin-page-heading">
         <h1 class="h3 mb-1">Account Profile</h1>
-        <span class="text-muted small">Manage your account details and credentials</span>
+        <span class="lead">Manage your account details and credentials</span>
     </div>
     <span class="font-monospace text-success small">
         <span class="status-dot live" style="width:6px;height:6px;"></span> ACCOUNT ACTIVE

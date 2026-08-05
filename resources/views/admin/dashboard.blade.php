@@ -2,8 +2,11 @@
 @section('title', 'Dashboard - IDReady Admin')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h1 class="h3 mb-0">Dashboard</h1>
+<div class="admin-page-heading d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-0">Dashboard</h1>
+        <span class="lead">Command overview · operational metrics</span>
+    </div>
     <span class="text-muted small">{{ now()->format('l, F j, Y') }}</span>
 </div>
 
@@ -13,7 +16,7 @@
         <div class="admin-card">
             <div class="admin-card-body text-center">
                 <div class="admin-card-icon text-primary"><i class="bi bi-database"></i></div>
-                <div class="admin-card-number">{{ $stats['total'] }}</div>
+                <div class="admin-card-number" data-count="{{ $stats['total'] }}">{{ $stats['total'] }}</div>
                 <div class="admin-card-label">Total Records</div>
             </div>
         </div>
@@ -22,7 +25,7 @@
         <div class="admin-card">
             <div class="admin-card-body text-center">
                 <div class="admin-card-icon text-warning"><i class="bi bi-hourglass-split"></i></div>
-                <div class="admin-card-number">{{ $stats['pending'] }}</div>
+                <div class="admin-card-number" data-count="{{ $stats['pending'] }}">{{ $stats['pending'] }}</div>
                 <div class="admin-card-label">Pending</div>
             </div>
         </div>
@@ -31,7 +34,7 @@
         <div class="admin-card">
             <div class="admin-card-body text-center">
                 <div class="admin-card-icon text-info"><i class="bi bi-gear"></i></div>
-                <div class="admin-card-number">{{ $stats['processing'] }}</div>
+                <div class="admin-card-number" data-count="{{ $stats['processing'] }}">{{ $stats['processing'] }}</div>
                 <div class="admin-card-label">Processing</div>
             </div>
         </div>
@@ -40,7 +43,7 @@
         <div class="admin-card">
             <div class="admin-card-body text-center">
                 <div class="admin-card-icon text-success"><i class="bi bi-check-circle"></i></div>
-                <div class="admin-card-number">{{ $stats['ready'] }}</div>
+                <div class="admin-card-number" data-count="{{ $stats['ready'] }}">{{ $stats['ready'] }}</div>
                 <div class="admin-card-label">Ready</div>
             </div>
         </div>
@@ -49,7 +52,7 @@
         <div class="admin-card">
             <div class="admin-card-body text-center">
                 <div class="admin-card-icon text-secondary"><i class="bi bi-box"></i></div>
-                <div class="admin-card-number">{{ $stats['collected'] }}</div>
+                <div class="admin-card-number" data-count="{{ $stats['collected'] }}">{{ $stats['collected'] }}</div>
                 <div class="admin-card-label">Collected</div>
             </div>
         </div>
@@ -58,7 +61,7 @@
         <div class="admin-card">
             <div class="admin-card-body text-center">
                 <div class="admin-card-icon text-danger"><i class="bi bi-x-circle"></i></div>
-                <div class="admin-card-number">{{ $stats['rejected'] }}</div>
+                <div class="admin-card-number" data-count="{{ $stats['rejected'] }}">{{ $stats['rejected'] }}</div>
                 <div class="admin-card-label">Rejected</div>
             </div>
         </div>

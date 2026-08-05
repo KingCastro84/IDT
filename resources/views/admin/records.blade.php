@@ -2,8 +2,11 @@
 @section('title', 'Records - IDReady Admin')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h1 class="h3 mb-0">Records</h1>
+<div class="admin-page-heading d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-0">Records</h1>
+        <span class="lead">Archival registry · applicant records</span>
+    </div>
     <a href="{{ route('admin.records.create') }}" class="btn btn-primary">
         <i class="bi bi-plus-circle me-2"></i>New Record
     </a>

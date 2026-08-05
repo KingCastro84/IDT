@@ -1,145 +1,11 @@
 @extends('admin.layouts.admin')
 @section('title', 'Data Seeder - IDReady Admin')
 
-@section('styles')
-<style>
-    .seeder-hero {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 1rem;
-        flex-wrap: wrap;
-        margin-bottom: 1.5rem;
-    }
-    .seeder-hero .seeder-status {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.6rem;
-        letter-spacing: 1px;
-        color: var(--emerald);
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-    }
-    .seeder-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1.5rem;
-        align-items: start;
-    }
-    .seeder-module {
-        background: rgba(5, 20, 36, 0.6);
-        backdrop-filter: blur(12px) saturate(1.2);
-        border: 1px solid var(--glass-border);
-        border-radius: var(--radius);
-        overflow: hidden;
-    }
-    .seeder-module-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0.9rem 1.25rem;
-        border-bottom: 1px solid var(--navy-stroke);
-        background: rgba(1, 15, 31, 0.4);
-    }
-    .seeder-module-header h5 {
-        margin: 0;
-        font-weight: 700;
-        font-size: 0.85rem;
-        color: var(--text-primary);
-        letter-spacing: 0.3px;
-    }
-    .seeder-module-header .seeder-id {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.55rem;
-        color: var(--teal);
-        opacity: 0.5;
-        letter-spacing: 0.5px;
-    }
-    .seeder-module-body { padding: 1.25rem; }
-    .seeder-mode-option {
-        display: flex;
-        align-items: flex-start;
-        gap: 0.7rem;
-        padding: 0.75rem;
-        border: 1px solid var(--navy-border);
-        border-radius: var(--radius-sm);
-        cursor: pointer;
-        transition: all 0.2s ease;
-        margin-bottom: 0.5rem;
-    }
-    .seeder-mode-option:hover { border-color: rgba(14, 165, 233, 0.3); }
-    .seeder-mode-option.selected {
-        border-color: var(--cyan);
-        background: rgba(14, 165, 233, 0.06);
-        box-shadow: 0 0 12px rgba(14, 165, 233, 0.08);
-    }
-    .seeder-mode-option input { margin-top: 0.25rem; accent-color: var(--cyan); }
-    .seeder-mode-option .mode-title { font-size: 0.82rem; font-weight: 600; color: var(--text-primary); }
-    .seeder-mode-option .mode-desc { font-size: 0.7rem; color: var(--text-muted); }
-    .seeder-count {
-        display: none;
-        padding: 0.75rem;
-        border: 1px dashed rgba(14, 165, 233, 0.25);
-        border-radius: var(--radius-sm);
-        margin-top: 0.5rem;
-        animation: seederFade 0.3s ease;
-    }
-    .seeder-count.show { display: block; }
-    .seeder-lock-banner {
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
-        padding: 0.7rem 1rem;
-        background: rgba(245, 158, 11, 0.08);
-        border: 1px solid rgba(245, 158, 11, 0.2);
-        border-radius: var(--radius-sm);
-        font-size: 0.75rem;
-        color: var(--amber);
-        margin-bottom: 1rem;
-    }
-    .seeder-stats {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 0.75rem;
-        margin-bottom: 1.5rem;
-    }
-    .seeder-stat {
-        background: rgba(5, 20, 36, 0.6);
-        border: 1px solid var(--navy-border);
-        border-radius: var(--radius-sm);
-        padding: 0.9rem 1rem;
-        text-align: center;
-    }
-    .seeder-stat .val {
-        font-size: 1.3rem;
-        font-weight: 800;
-        color: var(--text-primary);
-        font-variant-numeric: tabular-nums;
-    }
-    .seeder-stat .lbl {
-        font-size: 0.62rem;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.6px;
-        font-weight: 600;
-        margin-top: 0.2rem;
-    }
-    @keyframes seederFade {
-        from { opacity: 0; transform: translateY(-4px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-    @media (max-width: 991.98px) {
-        .seeder-grid { grid-template-columns: 1fr; }
-        .seeder-stats { grid-template-columns: repeat(2, 1fr); }
-    }
-</style>
-@endsection
-
 @section('content')
 <div class="seeder-hero">
-    <div>
+    <div class="admin-page-heading">
         <h1 class="h3 mb-1">Data Seeder</h1>
-        <span class="text-muted small">Web-based seeding protocol — same modes as the interactive terminal</span>
+        <span class="lead">Web-based seeding protocol — same modes as the interactive terminal</span>
     </div>
     <span class="seeder-status"><span class="status-dot live" style="width:6px;height:6px;"></span> SEED-PROTOCOL ACTIVE · v2.0</span>
 </div>
@@ -147,23 +13,23 @@
 <!-- Stats -->
 <div class="seeder-stats">
     <div class="seeder-stat">
-        <div class="val">{{ $stats['users'] }}</div>
+        <div class="val" data-count="{{ $stats['users'] }}">{{ $stats['users'] }}</div>
         <div class="lbl">Users</div>
     </div>
     <div class="seeder-stat">
-        <div class="val">{{ $stats['applicants'] }}</div>
+        <div class="val" data-count="{{ $stats['applicants'] }}">{{ $stats['applicants'] }}</div>
         <div class="lbl">Applicants</div>
     </div>
     <div class="seeder-stat">
-        <div class="val" style="color:var(--rose)">{{ $stats['superadmins'] }}</div>
+        <div class="val" style="color:var(--rose)" data-count="{{ $stats['superadmins'] }}">{{ $stats['superadmins'] }}</div>
         <div class="lbl">Superadmins</div>
     </div>
     <div class="seeder-stat">
-        <div class="val" style="color:var(--amber)">{{ $stats['admins'] }}</div>
+        <div class="val" style="color:var(--amber)" data-count="{{ $stats['admins'] }}">{{ $stats['admins'] }}</div>
         <div class="lbl">Admins</div>
     </div>
     <div class="seeder-stat">
-        <div class="val" style="color:var(--cyan)">{{ $stats['staff'] }}</div>
+        <div class="val" style="color:var(--cyan)" data-count="{{ $stats['staff'] }}">{{ $stats['staff'] }}</div>
         <div class="lbl">Staff</div>
     </div>
 </div>

@@ -2,8 +2,11 @@
 @section('title', isset($applicant) ? 'Edit Record - IDReady Admin' : 'New Record - IDReady Admin')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h1 class="h3 mb-0">{{ isset($applicant) ? 'Edit Record' : 'New Record' }}</h1>
+<div class="admin-page-heading d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-0">{{ isset($applicant) ? 'Edit Record' : 'New Record' }}</h1>
+        <span class="lead">{{ isset($applicant) ? 'Update applicant record details' : 'Register a new applicant record' }}</span>
+    </div>
     <a href="{{ route('admin.records') }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-2"></i>Back</a>
 </div>
 
