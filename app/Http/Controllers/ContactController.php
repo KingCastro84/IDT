@@ -13,8 +13,8 @@ class ContactController extends Controller
     {
         $ip = $request->ip();
 
-        $recent = RateLimit::where('ip_address', $ip)
-            ->where('endpoint', 'contact')
+        $recent = RateLimit::where('ip_address', '=', $ip)
+            ->where('endpoint', '=', 'contact')
             ->where('request_at', '>=', now()->subMinutes(5))
             ->count();
 
